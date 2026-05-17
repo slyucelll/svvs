@@ -7,12 +7,22 @@ function ProductDetailModal({
   if (!selectedProduct) return null;
 
   const handleBuyNow = () => {
+    if (selectedProduct.stock <= 0) {
+      alert("Bu ürün stokta yok");
+      return;
+    }
+
     addToCart(selectedProduct);
     setSelectedProduct(null);
     setIsCartOpen(true);
   };
 
   const handleAddToCart = () => {
+    if (selectedProduct.stock <= 0) {
+      alert("Bu ürün stokta yok");
+      return;
+    }
+
     addToCart(selectedProduct);
   };
 
@@ -46,17 +56,20 @@ function ProductDetailModal({
             <strong>Kategori:</strong> {selectedProduct.category}
           </p>
 
+          <p style={stockText}>
+            <strong>Stok:</strong>{" "}
+            {selectedProduct.stock > 0
+              ? `${selectedProduct.stock} adet mevcut`
+              : "Stokta Yok"}
+          </p>
+
           <div style={buttonRow}>
             <button onClick={handleBuyNow} style={buyButton}>
               Şimdi Al
             </button>
 
-            <button
-              onClick={handleAddToCart}
-              style={cartButton}
-              disabled={selectedProduct.stock === 0}
-            >
-              {selectedProduct.stock === 0 ? "Stok Yok" : "Sepete Ekle"}
+            <button onClick={handleAddToCart} style={cartButton}>
+              Sepete Ekle
             </button>
           </div>
 
@@ -149,6 +162,12 @@ const price = {
 const categoryLine = {
   fontSize: "22px",
   color: "#777",
+};
+
+const stockText = {
+  fontSize: "22px",
+  color: "#d32f2f",
+  marginTop: "10px",
 };
 
 const buttonRow = {

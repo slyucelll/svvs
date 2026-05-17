@@ -1,113 +1,82 @@
-function ProductCard({ product, addToCart, openProductDetail }) {
+function ProductCard({ product, addToCart, setSelectedProduct }) {
   return (
-    <div
-      onClick={() => openProductDetail(product)}
-      style={{
-        border: "1px solid #e5e5e5",
-        borderRadius: "16px",
-        padding: "16px",
-        backgroundColor: "white",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-        cursor: "pointer",
-        transition: "0.3s",
-      }}
-    >
-      {/* Product Image */}
-      <div
-        style={{
-          width: "100%",
-          height: "250px",
-          backgroundColor: "#f8f8f8",
-          borderRadius: "12px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          overflow: "hidden",
-        }}
-      >
-        <img
-          src={product.imageUrl}
-          alt={product.name}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-          }}
-        />
-      </div>
+    <div style={card}>
+      <img src={product.imageUrl} alt={product.name} style={image} />
 
-      {/* Product Info */}
-      <div style={{ marginTop: "15px" }}>
-        <h3
-          style={{
-            fontSize: "20px",
-            marginBottom: "8px",
-            color: "#222",
-          }}
+      <h3 style={title}>{product.name}</h3>
+
+      <h2 style={price}>{product.price} TL</h2>
+
+      <div style={buttonContainer}>
+        <button
+          style={detailButton}
+          onClick={() => setSelectedProduct(product)}
         >
-          {product.name}
-        </h3>
+          Detay
+        </button>
 
-        <p
-          style={{
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#f26b00",
-            marginBottom: "15px",
-          }}
-        >
-          {product.price} TL
-        </p>
-
-        {/* Buttons */}
-        <div
-          style={{
-            display: "flex",
-            gap: "10px",
-          }}
-        >
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              openProductDetail(product);
-            }}
-            style={{
-              flex: 1,
-              padding: "12px",
-              border: "1px solid #f26b00",
-              backgroundColor: "white",
-              color: "#f26b00",
-              borderRadius: "10px",
-              cursor: "pointer",
-              fontWeight: "bold",
-            }}
-          >
-            Detay
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              addToCart(product);
-            }}
-            disabled={product.stock === 0}
-            style={{
-              flex: 1,
-              padding: "12px",
-              border: "none",
-              backgroundColor: product.stock === 0 ? "gray" : "#f26b00",
-              color: "white",
-              borderRadius: "10px",
-              cursor: product.stock === 0 ? "not-allowed" : "pointer",
-              fontWeight: "bold",
-            }}
-          >
-            {product.stock === 0 ? "Stokta Yok" : "Sepete Ekle"}
-          </button>
-        </div>
+        <button style={cartButton} onClick={() => addToCart(product)}>
+          Sepete Ekle
+        </button>
       </div>
     </div>
   );
 }
+
+const card = {
+  backgroundColor: "white",
+  borderRadius: "20px",
+  padding: "15px",
+  textAlign: "center",
+  boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
+};
+
+const image = {
+  width: "100%",
+  height: "220px", // küçüldü
+  objectFit: "contain",
+};
+
+const title = {
+  fontSize: "16px", // küçüldü
+  fontWeight: "600",
+  color: "#222",
+  marginTop: "10px",
+  minHeight: "45px",
+};
+
+const price = {
+  fontSize: "24px", // küçüldü
+  color: "#ff6a00",
+  marginTop: "8px",
+};
+
+const buttonContainer = {
+  display: "flex",
+  gap: "10px",
+  marginTop: "15px",
+};
+
+const detailButton = {
+  flex: 1,
+  padding: "12px",
+  borderRadius: "10px",
+  border: "2px solid #ff6a00",
+  backgroundColor: "white",
+  color: "#ff6a00",
+  fontWeight: "bold",
+  cursor: "pointer",
+};
+
+const cartButton = {
+  flex: 1,
+  padding: "12px",
+  borderRadius: "10px",
+  border: "none",
+  backgroundColor: "#ff6a00",
+  color: "white",
+  fontWeight: "bold",
+  cursor: "pointer",
+};
 
 export default ProductCard;

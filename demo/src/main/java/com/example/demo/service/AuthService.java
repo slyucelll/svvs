@@ -24,21 +24,24 @@ public class AuthService {
             return "Boş alan olamaz";
         }
 
-        if (!request.getEmail().contains("@")) {
+        String email = request.getEmail().trim();
+        String password = request.getPassword().trim();
+
+        if (!email.contains("@")) {
             return "Geçerli bir email giriniz";
         }
 
-        if (request.getPassword().length() < 6) {
+        if (password.length() < 6) {
             return "Şifre en az 6 karakter olmalı";
         }
 
-        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+        if (userRepository.findByEmail(email).isPresent()) {
             return "Email zaten kayıtlı";
         }
 
         User user = new User();
-        user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword());
+        user.setEmail(email);
+        user.setPassword(password);
 
         userRepository.save(user);
 
@@ -52,7 +55,10 @@ public class AuthService {
             return "Boş alan olamaz";
         }
 
-        Optional<User> userOpt = userRepository.findByEmail(request.getEmail());
+        String email = request.getEmail().trim();
+        String password = request.getPassword().trim();
+
+        Optional<User> userOpt = userRepository.findByEmail(email);
 
         if (userOpt.isEmpty()) {
             return "Kullanıcı bulunamadı";
@@ -60,7 +66,7 @@ public class AuthService {
 
         User user = userOpt.get();
 
-        if (!user.getPassword().equals(request.getPassword())) {
+        if (!user.getPassword().equals(password)) {
             return "Şifre yanlış";
         }
 

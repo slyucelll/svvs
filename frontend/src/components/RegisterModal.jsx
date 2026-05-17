@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API from "../services/api";
 
 function RegisterModal({ isRegisterOpen, setIsRegisterOpen }) {
   const [email, setEmail] = useState("");
@@ -6,8 +7,13 @@ function RegisterModal({ isRegisterOpen, setIsRegisterOpen }) {
 
   if (!isRegisterOpen) return null;
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
+
+    if (!email.trim() || !password.trim()) {
+      alert("Boş alan olamaz");
+      return;
+    }
 
     if (!email.includes("@")) {
       alert("Geçerli bir email giriniz");
@@ -19,8 +25,23 @@ function RegisterModal({ isRegisterOpen, setIsRegisterOpen }) {
       return;
     }
 
-    alert("Kayıt başarılı");
-    setIsRegisterOpen(false);
+    try {
+      const response = await API.post("/auth/register", {
+        email,
+        password,
+      });
+
+      alert(response.data);
+
+      if (response.data === "Kayıt başarılı") {
+        setEmail("");
+        setPassword("");
+        setIsRegisterOpen(false);
+      }
+    } catch (error) {
+      console.log(error);
+      alert("Kayıt sırasında hata oluştu");
+    }
   };
 
   return (
@@ -29,6 +50,7 @@ function RegisterModal({ isRegisterOpen, setIsRegisterOpen }) {
         <h2>Kayıt Ol</h2>
 
         <input
+          type="email"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -44,6 +66,7 @@ function RegisterModal({ isRegisterOpen, setIsRegisterOpen }) {
         />
 
         <button type="submit">Kayıt Ol</button>
+
         <button type="button" onClick={() => setIsRegisterOpen(false)}>
           Kapat
         </button>
